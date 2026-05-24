@@ -14,6 +14,20 @@ namespace net = boost::asio;            // from <boost/asio.hpp>
 using tcp = boost::asio::ip::tcp;       // from <boost/asio/ip/tcp.hpp>
 
 namespace wsg {
+
+void read(websocket::stream<tcp::socket> &ws, beast::flat_buffer &buffer) {
+  try {
+    auto n_bytes = ws.read(buffer);
+    if (n_bytes == 0) {
+      return;
+    }
+  } catch (beast::system_error const &se) {
+    // This indicates that the session was closed
+    if (se.code() != websocket::error::closed)
+      std::cerr << "Error: " << se.code().message() << std::endl;
+  }
+}
+
 void handler(tcp::socket socket) {
   websocket::stream<tcp::socket> ws{std::move(socket)};
 
@@ -28,7 +42,7 @@ void handler(tcp::socket socket) {
     std::cout << "a\n";
     beast::flat_buffer buffer;
     std::cout << "b\n";
-    ws.read(buffer);
+
     std::cout << "c\n";
     ws.text(ws.got_text());
     std::cout << "d\n";

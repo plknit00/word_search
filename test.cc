@@ -12,8 +12,6 @@ using wsg::Dict;
 using wsg::Grid;
 using wsg::WordSearchGrid;
 
-TEST(WordSearchTest, EmptyBaseCase) {}
-
 TEST(WordSearchTest, OneLetterGridAndDict) {
   std::vector<std::string> dict;
   dict.push_back("a");
