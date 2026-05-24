@@ -9,11 +9,11 @@ public:
   virtual std::string serialize() const = 0;
 
 private:
-  void determine_message_type();
+  //   void determine_message_type();
 
-  std::string msg;
+  //   std::string msg;
 
-  std::string msg_type;
+  //   std::string msg_type;
 };
 
 class CreateBoardMessage final : public Message {
