@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/word_search/static/css/main.12fe1bd5.css",
+    "main.js": "/word_search/static/js/main.b58c72d6.js",
+    "static/js/453.9a93579a.chunk.js": "/word_search/static/js/453.9a93579a.chunk.js",
+    "index.html": "/word_search/index.html",
+    "main.12fe1bd5.css.map": "/word_search/static/css/main.12fe1bd5.css.map",
+    "main.b58c72d6.js.map": "/word_search/static/js/main.b58c72d6.js.map",
+    "453.9a93579a.chunk.js.map": "/word_search/static/js/453.9a93579a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.12fe1bd5.css",
+    "static/js/main.b58c72d6.js"
+  ]
+}
