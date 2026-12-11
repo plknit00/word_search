@@ -1,6 +1,7 @@
 import React from "react";
 import { Coordinate } from "./Coordinate";
 import { DictionaryHook } from "./Dictionary";
+import { send_when_ready } from "./WebSocket";
 
 export interface WordGrid {
   rows: number;
@@ -16,24 +17,21 @@ interface Cell {
   containedInFoundWord: boolean;
 }
 
-function wordGridConstructor(width: number, height: number) {
-  let grid: Cell[][] = [];
-  for (let h = 0; h < height; h++) {
-    grid.push([]);
-    for (let w = 0; w < width; w++) {
-      let sum = w + h;
-      grid[h].push({ letter: sum.toString(), containedInFoundWord: false });
-    }
-  }
-  return grid;
-}
-
 export function WordGridHook(): WordGrid {
-  let rows = 5;
-  let cols = 5;
-  // later todo: get from my cpp code
-  let [wordGrid] = React.useState(() => wordGridConstructor(rows, cols));
+  let rows = 0;
+  let cols = 0;
+  let [wordGrid] = React.useState<Cell[][]>([]);
   let dict = DictionaryHook();
+
+  React.useEffect(() => {
+    let grid_req = {
+      message_type: "create_grid_request",
+      rows: 5,
+      cols: 5,
+    };
+    console.log(JSON.stringify(grid_req));
+    send_when_ready(JSON.stringify(grid_req));
+  });
 
   function getLetter(coord: Coordinate): string {
     return wordGrid[coord.row][coord.col].letter;
