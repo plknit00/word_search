@@ -40,8 +40,25 @@ void handler(tcp::socket socket) {
   while (true) {
     beast::flat_buffer buffer;
     read(ws, buffer);
-    ws.text(ws.got_text());
-    ws.write(buffer.data());
+    ws.text(true);
+    std::string_view view(static_cast<const char *>(buffer.data().data()),
+                          buffer.size());
+    if (view == R"({"message_type":"create_grid_request","rows":5,"cols":5})") {
+      ws.write(net::buffer(std::string_view(R"json({
+        "message_type": "create_grid_response",
+        "rows": 5,
+        "cols": 5,
+        "grid": [
+          ["0", "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      })json")));
+    } else {
+      ws.write(buffer.data());
+    }
   }
 }
 } // namespace wsg
@@ -58,7 +75,16 @@ void MessageSender::run() {
   while (true) {
     tcp::socket socket{ioc};
     acceptor.accept(socket);
-    wsg::handler(std::move(socket));
+    try {
+      wsg::handler(std::move(socket));
+    } catch (beast::system_error const &se) {
+      if (se.code() != websocket::error::closed &&
+          se.code() != net::error::eof &&
+          se.code() != net::error::connection_reset &&
+          se.code() != net::error::operation_aborted) {
+        throw se;
+      }
+    }
   }
 }
 

@@ -65,6 +65,7 @@ word_search.cc
 dict.cc
 grid.cc
 protocol.cc
+message_sender.cc
 )
 
 target_include_directories(word_search PRIVATE

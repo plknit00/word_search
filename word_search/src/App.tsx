@@ -7,11 +7,18 @@ const ws = new WebSocket("ws://127.0.0.1:1234");
 
 ws.onopen = () => {
   console.log("connected");
-  ws.send("hi remy");
+  let grid_req = {
+    message_type: "create_grid_request",
+    rows: 5,
+    cols: 5,
+  };
+  console.log(JSON.stringify(grid_req));
+  ws.send(JSON.stringify(grid_req));
 };
 
+// handles responses from the cpp server
 ws.onmessage = (event) => {
-  console.log(event.data);
+  console.log(JSON.parse(event.data));
 };
 
 function Header() {
@@ -23,12 +30,13 @@ function Header() {
 }
 
 function Body() {
-  let [state, updateState] = React.useState("body");
+  let [state, updateState] = React.useState("Theme");
   return (
     <div
       className="Body"
       onClick={() => {
-        updateState("BODY");
+        updateState("THEME");
+        ws.send("hello remy");
       }}
     >
       <h1>{state}</h1>
